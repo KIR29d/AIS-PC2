@@ -1,0 +1,125 @@
+@startuml
+' Диаграмма вариантов использования для АИС магазина кастомных ПК
+
+skinparam monochrome true
+skinparam defaultFontName "Arial"
+skinparam actor {
+  BackgroundColor White
+  BorderColor Black
+}
+skinparam usecase {
+  BackgroundColor White
+  BorderColor Black
+}
+skinparam package {
+  BackgroundColor White
+  BorderColor Black
+}
+
+title Диаграмма вариантов использования АИС "CustomPC"
+
+left to right direction
+
+actor "Администратор" as Admin
+actor "Менеджер" as Manager
+actor "Сборщик" as Builder
+actor "Клиент" as Customer
+
+package "Система управления пользователями" {
+  usecase "Авторизация в системе" as UC_Auth
+  usecase "Управление ролями" as UC_Roles
+  usecase "Блокировка пользователей" as UC_BlockUser
+  usecase "Просмотр журнала входов" as UC_LoginLog
+}
+
+package "Управление клиентами" {
+  usecase "Регистрация клиента" as UC_RegClient
+  usecase "Редактирование данных клиента" as UC_EditClient
+  usecase "Просмотр истории заказов клиента" as UC_ClientHistory
+}
+
+package "Управление сотрудниками" {
+  usecase "Добавление сотрудника" as UC_AddEmployee
+  usecase "Назначение должности" as UC_AssignPosition
+  usecase "Учёт отделов" as UC_Departments
+}
+
+package "Управление заказами" {
+  usecase "Создание заказа" as UC_CreateOrder
+  usecase "Изменение статуса заказа" as UC_OrderStatus
+  usecase "Расчёт суммы заказа" as UC_CalcOrderSum
+  usecase "Отгрузка заказа" as UC_ShipOrder
+}
+
+package "Управление сборочными заданиями" {
+  usecase "Создание сборочного задания" as UC_CreateAssembly
+  usecase "Назначение исполнителя" as UC_AssignBuilder
+  usecase "Обновление статуса сборки" as UC_AssemblyStatus
+  usecase "Фиксация времени сборки" as UC_AssemblyTime
+}
+
+package "Управление компонентами и складом" {
+  usecase "Добавление компонента в каталог" as UC_AddComponent
+  usecase "Учёт остатков на складе" as UC_StockBalance
+  usecase "Перемещение между складами" as UC_StockTransfer
+  usecase "Инвентаризация" as UC_Inventory
+}
+
+package "Аудит и отчётность" {
+  usecase "Просмотр аудита изменений" as UC_AuditLog
+  usecase "Формирование отчётов" as UC_Reports
+}
+
+package "Веб-интерфейс (перспектива)" {
+  usecase "Просмотр статуса заказа" as UC_CheckOrderStatus
+  usecase "Личный кабинет клиента" as UC_ClientCabinet
+  usecase "Конфигуратор ПК" as UC_PCConfigurator
+}
+
+' Отношения для Администратора
+Admin --> UC_Auth
+Admin --> UC_Roles
+Admin --> UC_BlockUser
+Admin --> UC_LoginLog
+Admin --> UC_AuditLog
+Admin --> UC_Reports
+Admin --> UC_AddEmployee
+Admin --> UC_Departments
+
+' Отношения для Менеджера
+Manager --> UC_Auth
+Manager --> UC_RegClient
+Manager --> UC_EditClient
+Manager --> UC_ClientHistory
+Manager --> UC_CreateOrder
+Manager --> UC_OrderStatus
+Manager --> UC_CalcOrderSum
+Manager --> UC_ShipOrder
+Manager --> UC_CreateAssembly
+Manager --> UC_AssignBuilder
+Manager --> UC_AddComponent
+Manager --> UC_StockBalance
+Manager --> UC_Reports
+
+' Отношения для Сборщика
+Builder --> UC_Auth
+Builder --> UC_AssemblyStatus
+Builder --> UC_AssemblyTime
+Builder --> UC_StockBalance
+Builder --> UC_Inventory
+
+' Отношения для Клиента
+Customer --> UC_RegClient
+Customer --> UC_CheckOrderStatus
+Customer --> UC_ClientCabinet
+Customer --> UC_PCConfigurator
+
+' Включения и расширения
+UC_CreateOrder ..> UC_CalcOrderSum : <<include>>
+UC_CreateAssembly ..> UC_AssignBuilder : <<include>>
+UC_AssemblyStatus ..> UC_AssemblyTime : <<include>>
+UC_ShipOrder ..> UC_OrderStatus : <<include>>
+UC_StockTransfer ..> UC_StockBalance : <<include>>
+UC_ClientCabinet ..> UC_CheckOrderStatus : <<include>>
+
+@enduml
